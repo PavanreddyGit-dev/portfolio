@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pavan Kumar | Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #0f0f0f;
+            color: white;
+            scroll-behavior: smooth;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 100px 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1 {
+            font-size: 60px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        p {
+            max-width: 600px;
+            line-height: 1.6;
+            color: #aaa;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1f1c2c, #928dab);
+        }
+
+        .projects .card {
+            background: #1f1f1f;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 12px;
+            transition: 0.4s;
+        }
+
+        .projects .card:hover {
+            transform: translateY(-10px);
+            background: #292929;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+<section class="hero">
+    <h1 class="reveal">Pavan Kumar</h1>
+    <p class="reveal">UI/UX Designer & Flutter Developer</p>
+</section>
+
+<section>
+    <h2 class="reveal">About Me</h2>
+    <p class="reveal">
+        I design modern, clean and user-friendly digital experiences.
+        Passionate about UI/UX and building interactive web & mobile apps.
+    </p>
+</section>
+
+<section class="projects">
+    <h2 class="reveal">Projects</h2>
+
+    <div class="card reveal">
+        UI/UX Webinar Landing Page
+    </div>
+
+    <div class="card reveal">
+        Finance Tracker Flutter App
+    </div>
+</section>
+
+<script>
+    function revealOnScroll() {
+        const reveals = document.querySelectorAll(".reveal");
+
+        reveals.forEach((element) => {
+            const windowHeight = window.innerHeight;
+            const elementTop = element.getBoundingClientRect().top;
+            const revealPoint = 100;
+
+            if (elementTop < windowHeight - revealPoint) {
+                element.classList.add("active");
+            }
+        });
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+</script>
+
+</body>
+</html>
